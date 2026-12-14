@@ -57,6 +57,15 @@ An internet connection is required for the three.js CDN. Desktop-first; there is
 
 直接打开 `index.html` 即可。支持拖水面起涟漪、拖岛屿旋转、滚轮缩放、点生物看卡片；右侧面板可调潮汐、海浪、清澈度、果冻柔软度、昼夜光照，还能一键唤醒岛蟹——它会站起来把山背走、搅浑海水、撞散栈桥。
 
+## Versions / 版本
+
+| 版本 | 内容 | 分支 / 标签 |
+| --- | --- | --- |
+| **v1214**（2026-12-14，最新） | 视觉与性能大升级：后期管线、水体与材质重写、模型重做、果冻晃动与唤醒动画、卡顿修复 | `main` · `release/1214` · tag `v1214` |
+| **v1017**（2026-10-17） | 初始版：单文件场景、水体高度场、岛蟹唤醒与昼夜循环 | `release/1017` · tag `v1017` |
+
+两个版本的说明与源码包见 [GitHub Releases](https://github.com/nano-sun99/island-jelly/releases)；切回旧版：`git checkout v1017` 或 `git checkout release/1017`。
+
 ## License
 
 [MIT](LICENSE)
