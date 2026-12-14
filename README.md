@@ -10,8 +10,10 @@ A cross-section of a tidepool cut out of a warm, translucent slab: water, sand, 
 
 - **One file.** `index.html` is the whole project — no build step, no bundler, no image or model assets.
 - **Procedural.** Every mesh, texture and material is generated in code. three.js r170 is loaded from a CDN via an import map.
-- **Alive.** A height-field water simulation you can drag to make ripples, a day/night cycle, fish that school, birds overhead and fireflies after dark.
-- **Wake the island.** Press *唤醒岛蟹 · wake the island* and the crab stands up, carries the mountain away on its back, muddies the water and breaks the pier. Press again to let it sleep and watch the water slowly clear.
+- **Alive.** A height-field water simulation you can drag to make ripples (with foam rings and splash droplets), drifting caustics and underwater light shafts, wind-blown grass and feathered palms, a day/night cycle with moon, stars, fireflies and bioluminescent water, fish that school, and gulls with flapping wings.
+- **Jelly wobble.** The whole slab is a soft spring: poke the water, double-click, or wake the crab and it jiggles — the *果冻柔软度* slider controls how long it keeps wobbling.
+- **Cinematic finish.** A small post stack adds bloom, gentle tilt-shift depth of field, soft vignette and film grain, with a display-space backdrop that keeps the paper-cream / night-sky gradient exact.
+- **Wake the island.** Press *唤醒岛蟹 · wake the island* and the sculpted crab rises with the mountain on its back — eyes, claws and eight jointed legs animate through the whole motion — while the water muddies, debris flies, gulls scatter and the pier breaks apart. Press again to let it sleep and watch the water slowly clear.
 
 ## Run
 
@@ -32,6 +34,7 @@ An internet connection is required for the three.js CDN. Desktop-first; there is
 | Rotate / zoom | Drag the island / scroll |
 | Read a creature | Click it |
 | Tide, waves, clarity, jelly softness, day/night | Right-hand panel |
+| Poke / double-click | Click water to splash & wobble the slab; double-click to squish every creature |
 | Toggle species | Pills in the right-hand panel |
 | Pause / reset / random ecosystem | Buttons in the right-hand panel |
 
@@ -43,8 +46,9 @@ An internet connection is required for the three.js CDN. Desktop-first; there is
 
 ## Tech
 
-- three.js r170 (ES modules, import map, jsDelivr CDN)
-- custom water height-field simulation, jelly-style vertex wobble, procedural soil strata, day/night lighting, particles
+- three.js r170 (ES modules, import map, jsDelivr CDN) with EffectComposer / UnrealBloomPass / OutputPass
+- custom CPU water height-field + GLSL surface/wall/caustic/light-shaft shaders, god-ray beams, jelly spring wobble, procedural soil strata, canvas wood/foam/glow textures, instanced grass/kelp/pebbles/debris, day/night lighting, particles
+- performance: all lights stay resident (only intensity changes, so no shader recompiles), hidden materials are precompiled behind the loader, the awakened crab is a handful of vertex-coloured merged meshes, shadows refresh every other frame, and an adaptive resolution scaler steps pixel ratio down/up with real frame pacing
 - no dependencies to install, no build
 
 ## 中文
